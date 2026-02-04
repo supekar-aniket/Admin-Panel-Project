@@ -1,0 +1,48 @@
+﻿@model _30_Admin_Panel_Project.Models.Student
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<partial name="_ErrorMessages" /> <!-- Include Error Messages Here -->
+
+<h4>Edit Student Record</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            @* <div asp-validation-summary="ModelOnly" class="text-danger"></div> *@
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" readonly/>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Address" class="control-label"></label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Marks" class="control-label"></label>
+                <input asp-for="Marks" class="form-control" />
+                <span asp-validation-for="Marks" class="text-danger"></span>
+            </div> <br />
+
+            <!-- Buttons aligned in a single row -->
+            <div class="form-group d-flex gap-2">
+                <input type="submit" value="Save" class="btn btn-sm btn-primary" />
+                <a asp-action="Index" class="btn btn-sm btn-info">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

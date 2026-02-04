@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    var adminSession = Context.Session.GetString("AdminUsername");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+        <!-- Dashboard Cards -->
+        <div class="row justify-content-center">
+            <div class="col-md-4 d-flex">
+                <div class="card bg-primary text-white shadow-sm h-100 w-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Employees</h5>
+                        <h6>Total Employees : @ViewBag.TotalEmployees</h6>
+                        <p class="card-text flex-grow-1">Manage school employees efficiently.</p>
+                        <a asp-controller="Employee" asp-action="Index" class="btn btn-light btn-sm mt-auto">Go to Employees</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex">
+                <div class="card bg-success text-white shadow-sm h-100 w-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Students</h5>
+                        <h6>Total Students : @ViewBag.TotalStudents</h6>
+                        <p class="card-text flex-grow-1">Handle student data and reports.</p>
+                        <a asp-controller="Student" asp-action="Index" class="btn btn-light btn-sm mt-auto">Go to Students</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 d-flex">
+                <div class="card bg-warning text-white shadow-sm h-100 w-100">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Teachers</h5>
+                        <h6>Total Teachers : @ViewBag.TotalTeachers</h6>
+                        <p class="card-text flex-grow-1">Manage teacher profiles and schedules.</p>
+                        <a asp-controller="Teacher" asp-action="Index" class="btn btn-light btn-sm mt-auto">Go to Teachers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

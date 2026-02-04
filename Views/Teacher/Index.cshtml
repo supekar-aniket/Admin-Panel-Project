@@ -1,0 +1,59 @@
+﻿@model IEnumerable<_30_Admin_Panel_Project.Models.Teacher>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Teachers Records</h1>
+
+<partial name="_ErrorMessages" /> <!-- ✅ Include Error Messages Here -->
+
+<p>
+    <a asp-action="Create" class="btn btn-sm btn-info">Create New</a>
+</p>
+<table class="table table-bordered table-hover table-striped">
+    <thead class="text-center">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Department)
+            </th>
+            <th colspan="3">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department)
+            </td>
+            <td class="text-center">
+                    <a asp-action="Edit" class="btn btn-sm btn-info" asp-route-id="@item.Id">Edit</a>
+            </td>
+            <td class="text-center">
+                <a asp-action="Details" class="btn btn-sm btn-info" asp-route-id="@item.Id">Details</a>
+            </td>
+            <td class="text-center">
+                <a asp-action="Delete" class="btn btn-sm btn-danger" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
